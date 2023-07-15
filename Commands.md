@@ -1,0 +1,9 @@
+/coffeeprotect alerts - Toggle the alerts
+
+/coffeeprotect info <player> - Get information about a player
+
+/coffeeprotect logs <player> - Get a player's logs
+
+/coffeeprotect menu - Open the CoffeeProtect Menu
+
+/coffeeprotect reload - Reload the plugin
