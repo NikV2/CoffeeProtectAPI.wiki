@@ -114,6 +114,9 @@ settings:
     # Should we enable this?
     enabled: true
 
+    # What should we replace the disabled command with?
+    replace: /help
+
     # Commands listed below will be blocked
     commands:
       - /pl
@@ -129,7 +132,7 @@ settings:
       - /bukkit:help
       - /bukkit:ver
       - /bukkit:version
-      - /?
+      - /$
       - /skill
       - /mv ^
       - /mv help <
@@ -142,6 +145,11 @@ settings:
       - //eval
       - //evaluate
       - //solve
+      - /pex promote
+      - /pex demote
+      - /promote
+      - /demote
+      - /execute
       - /hd readtext
       - /holo readtext
       - /hologram readtext
@@ -266,6 +274,9 @@ checks:
     # The maximum stack size (-1 to disable)
     max_stack_size: 64
 
+    # The maximum durability (-1 to disable)
+    max_durability: 32767
+
     # The maximum book title length (-1 to disable)
     max_book_title_length: 32
 
@@ -298,6 +309,13 @@ checks:
 
     # The maximum enchantment level (-1 to disable)
     max_enchantment_level: 10
+
+  # Invalid Custom Payload Check
+  # This checks for invalid custom payload packets
+  invalid_custom_payload:
+
+    # Should we enable this check?
+    enabled: true
 
   # Invalid Packet Check
   # This checks for invalid packet size
