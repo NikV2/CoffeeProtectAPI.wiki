@@ -178,6 +178,11 @@ settings:
     # Should we check for a certain trapdoor redstone crash method?
     trapdoor_fix: true
 
+    # Should we check for certain piston exploits that allow duplication glitches to occur?
+    # NOTE: This is not needed if your server is up to date, especially if you're using Paper they will most likely be fixed
+    # However this will act as an additional layer of protection
+    piston_fix: true
+
   # Should we check for big amounts of entities within chunks?
   # NOTE: This will only check for non living entities such as Snowballs, Boats e.t.c
   # This can help prevent crashes due to players abusing throable entities or vehicles
@@ -464,4 +469,5 @@ checks:
 
     # Should we enable this check?
     enabled: true
+
 ```
