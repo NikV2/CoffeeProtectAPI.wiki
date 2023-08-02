@@ -245,6 +245,12 @@ settings:
     # Should we enable this?
     enabled: false
 
+  # Should we cancel packets sent by offline players?
+  disable_offline_packets:
+
+    # Should we enable this?
+    enabled: true
+
 # Punish Settings
 punish:
 
@@ -386,13 +392,6 @@ checks:
 
     # CoffeeProtect automatically assigns the best default value depending on your server
     max_bytebuf_size: 65536
-
-  # Offline Player Check
-  # This checks if an offline player is sending packets
-  offline_player:
-
-    # Should we enable this check?
-    enabled: true
 
   # Invalid Position Check
   # This checks for invalid position packets
