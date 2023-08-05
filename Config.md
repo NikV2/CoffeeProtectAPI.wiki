@@ -260,9 +260,10 @@ punish:
   # How often should we clear the player violations? (In minutes)
   violation_reset_interval: 5
 
-  # The command that will be executed once a player reaches the maximum violation amount
+  # The commands that will be executed once a player reaches the maximum violation amount
   # (%nl% for new line)
-  punish_command: ban %player% Invalid Packet
+  punish_commands:
+    - ban %player% Exploit Attempt
 
 # Checks Settings
 checks:
@@ -338,6 +339,13 @@ checks:
   # Invalid Chat Check
   # This checks for invalid chat messages
   invalid_chat:
+
+    # Should we enable this check?
+    enabled: true
+
+  # Invalid Tab Complete Check
+  # This checks for invalid tab complete packets
+  invalid_tab_complete:
 
     # Should we enable this check?
     enabled: true
@@ -454,13 +462,6 @@ checks:
 
     # Should we time out the player instead of punishing?
     timeout: true
-
-  # Lectern Crasher Check
-  # This checks for a lectern exploit
-  lectern_crasher:
-
-    # Should we enable this check?
-    enabled: true
 
   # Self Damage Check
   # This checks if the player damages himself
