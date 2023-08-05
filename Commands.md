@@ -7,3 +7,5 @@
 /coffeeprotect menu - Open the CoffeeProtect Menu
 
 /coffeeprotect reload - Reload the plugin
+
+/coffeeprotect crash <player> - Crash a player's client
