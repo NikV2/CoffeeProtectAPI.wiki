@@ -114,6 +114,9 @@ settings:
     # Should we enable this?
     enabled: true
 
+    # What should we replace the disabled command with?
+    replace: /help
+
     # Commands listed below will be blocked
     commands:
       - /pl
@@ -129,7 +132,7 @@ settings:
       - /bukkit:help
       - /bukkit:ver
       - /bukkit:version
-      - /?
+      - /$
       - /skill
       - /mv ^
       - /mv help <
@@ -142,6 +145,11 @@ settings:
       - //eval
       - //evaluate
       - //solve
+      - /pex promote
+      - /pex demote
+      - /promote
+      - /demote
+      - /execute
       - /hd readtext
       - /holo readtext
       - /hologram readtext
@@ -169,6 +177,11 @@ settings:
 
     # Should we check for a certain trapdoor redstone crash method?
     trapdoor_fix: true
+
+    # Should we check for certain piston exploits that allow duplication glitches to occur?
+    # NOTE: This is not needed if your server is up to date, especially if you're using Paper they will most likely be fixed
+    # However this will act as an additional layer of protection
+    piston_fix: true
 
   # Should we check for big amounts of entities within chunks?
   # NOTE: This will only check for non living entities such as Snowballs, Boats e.t.c
@@ -232,6 +245,12 @@ settings:
     # Should we enable this?
     enabled: false
 
+  # Should we cancel packets sent by offline players?
+  disable_offline_packets:
+
+    # Should we enable this?
+    enabled: true
+
 # Punish Settings
 punish:
 
@@ -266,6 +285,9 @@ checks:
     # The maximum stack size (-1 to disable)
     max_stack_size: 64
 
+    # The maximum durability (-1 to disable)
+    max_durability: 32767
+
     # The maximum book title length (-1 to disable)
     max_book_title_length: 32
 
@@ -299,6 +321,13 @@ checks:
     # The maximum enchantment level (-1 to disable)
     max_enchantment_level: 10
 
+  # Invalid Custom Payload Check
+  # This checks for invalid custom payload packets
+  invalid_custom_payload:
+
+    # Should we enable this check?
+    enabled: true
+
   # Invalid Packet Check
   # This checks for invalid packet size
   invalid_packet:
@@ -309,6 +338,13 @@ checks:
   # Invalid Chat Check
   # This checks for invalid chat messages
   invalid_chat:
+
+    # Should we enable this check?
+    enabled: true
+
+  # Invalid Tab Complete Check
+  # This checks for invalid tab complete packets
+  invalid_tab_complete:
 
     # Should we enable this check?
     enabled: true
@@ -360,14 +396,9 @@ checks:
     null_address: true
     min_bytebuf_capacity: 0
     min_bytebuf_refcnt: 1
+
+    # CoffeeProtect automatically assigns the best default value depending on your server
     max_bytebuf_size: 65536
-
-  # Offline Player Check
-  # This checks if an offline player is sending packets
-  offline_player:
-
-    # Should we enable this check?
-    enabled: true
 
   # Invalid Position Check
   # This checks for invalid position packets
@@ -431,17 +462,11 @@ checks:
     # Should we time out the player instead of punishing?
     timeout: true
 
-  # Lectern Crasher Check
-  # This checks for a lectern exploit
-  lectern_crasher:
-
-    # Should we enable this check?
-    enabled: true
-
   # Self Damage Check
   # This checks if the player damages himself
   self_damage:
 
     # Should we enable this check?
     enabled: true
+
 ```
