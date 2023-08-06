@@ -60,21 +60,7 @@ client_settings:
   # Client Brands that contain the following, Will be prevented from joining the server
   # NOTE: At least one value has to exist, If you want to disable this simply put something random
   banned_clients:
-    - cmclient
-
-# Compatibility Settings
-compatibility:
-
-  # Bedrock Settings
-  bedrock:
-
-    # Should we allow bedrock clients to join the server?
-    # NOTE: Enabling this option is risky since the bedrock protocol is way different
-    allow_bedrock_clients: false
-
-    # Should we also check and determine bedrock clients by the uuid?
-    # NOTE: Only enable this if you have also configured floodgate on your server to use bedrock uuids
-    check_uuid: false
+  - cmclient
 
 # General Settings
 settings:
@@ -114,47 +100,51 @@ settings:
     # Should we enable this?
     enabled: true
 
+    # All commands sent in a delay smaller than this amount will be cancelled (In milliseconds)
+    # NOTE: This is for all commands, not just disabled ones
+    cooldown: 200
+
     # What should we replace the disabled command with?
     replace: /help
 
     # Commands listed below will be blocked
     commands:
-      - /pl
-      - /plugins
-      - /ver
-      - /version
-      - /about
-      - /icanhasbukkit
-      - /bukkit:?
-      - /bukkit:pl
-      - /bukkit:plugins
-      - /bukkit:about
-      - /bukkit:help
-      - /bukkit:ver
-      - /bukkit:version
-      - /$
-      - /skill
-      - /mv ^
-      - /mv help <
-      - /mvhelp <
-      - /multiverse-core:mv ^
-      - /to
-      - /fastasyncworldedit:to
-      - //calc
-      - //calculate
-      - //eval
-      - //evaluate
-      - //solve
-      - /pex promote
-      - /pex demote
-      - /promote
-      - /demote
-      - /execute
-      - /hd readtext
-      - /holo readtext
-      - /hologram readtext
-      - /holograms readtext
-      - /holographicdisplays readtext
+    - /pl
+    - /plugins
+    - /ver
+    - /version
+    - /about
+    - /icanhasbukkit
+    - /bukkit:?
+    - /bukkit:pl
+    - /bukkit:plugins
+    - /bukkit:about
+    - /bukkit:help
+    - /bukkit:ver
+    - /bukkit:version
+    - /$
+    - /skill
+    - /mv ^
+    - /mv help <
+    - /mvhelp <
+    - /multiverse-core:mv ^
+    - /to
+    - /fastasyncworldedit:to
+    - //calc
+    - //calculate
+    - //eval
+    - //evaluate
+    - //solve
+    - /pex promote
+    - /pex demote
+    - /promote
+    - /demote
+    - /execute
+    - /hd readtext
+    - /holo readtext
+    - /hologram readtext
+    - /holograms readtext
+    - /holographicdisplays readtext
 
   # Should invalid teleports be cancelled?
   # This fixes certain teleport exploits that can lead to server crashes
@@ -208,7 +198,7 @@ settings:
     # NOTE: It is highly recommended to keep the AUTO_RECIPE packet disabled since there's many exploits with it on the latest versions of minecraft
     # Make sure the packets listed are in capitals
     packets:
-      - AUTO_RECIPE
+    - AUTO_RECIPE
 
   # Should map tracking be cancelled?
   disable_map_tracking:
@@ -263,7 +253,7 @@ punish:
   # The commands that will be executed once a player reaches the maximum violation amount
   # (%nl% for new line)
   punish_commands:
-    - ban %player% Exploit Attempt
+  - ban %player% Exploit Attempt
 
 # Checks Settings
 checks:
@@ -399,7 +389,7 @@ checks:
     min_bytebuf_refcnt: 1
 
     # CoffeeProtect automatically assigns the best default value depending on your server
-    max_bytebuf_size: 65536
+    max_bytebuf_size: 6144
 
   # Invalid Position Check
   # This checks for invalid position packets
