@@ -8,4 +8,4 @@
 
 /coffeeprotect reload - Reload the plugin
 
-/coffeeprotect crash <player> - Crash a player's client
+/coffeeprotect crash <player> - Crash a player's client (Note that modern clients are not affected by this)
