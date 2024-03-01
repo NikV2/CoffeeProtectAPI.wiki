@@ -60,7 +60,7 @@ client_settings:
   # Client Brands that contain the following, Will be prevented from joining the server
   # NOTE: At least one value has to exist, If you want to disable this simply put something random
   banned_clients:
-  - cmclient
+    - cmclient
 
 # General Settings
 settings:
@@ -109,42 +109,25 @@ settings:
 
     # Commands listed below will be blocked
     commands:
-    - /pl
-    - /plugins
-    - /ver
-    - /version
-    - /about
-    - /icanhasbukkit
-    - /bukkit:?
-    - /bukkit:pl
-    - /bukkit:plugins
-    - /bukkit:about
-    - /bukkit:help
-    - /bukkit:ver
-    - /bukkit:version
-    - /$
-    - /skill
-    - /mv ^
-    - /mv help <
-    - /mvhelp <
-    - /multiverse-core:mv ^
-    - /to
-    - /fastasyncworldedit:to
-    - //calc
-    - //calculate
-    - //eval
-    - //evaluate
-    - //solve
-    - /pex promote
-    - /pex demote
-    - /promote
-    - /demote
-    - /execute
-    - /hd readtext
-    - /holo readtext
-    - /hologram readtext
-    - /holograms readtext
-    - /holographicdisplays readtext
+      - /$
+      - /skill
+      - /mv ^
+      - /mv help <
+      - /mvhelp <
+      - /multiverse-core:mv ^
+      - /to
+      - /fastasyncworldedit:to
+      - //calc
+      - //calculate
+      - //eval
+      - //evaluate
+      - //solve
+      - /execute
+      - /hd readtext
+      - /holo readtext
+      - /hologram readtext
+      - /holograms readtext
+      - /holographicdisplays readtext
 
   # Should invalid teleports be cancelled?
   # This fixes certain teleport exploits that can lead to server crashes
@@ -192,13 +175,13 @@ settings:
   disable_packets:
 
     # Should we enable this?
-    enabled: true
+    enabled: false
 
     # Packets listed below will be cancelled
     # NOTE: It is highly recommended to keep the AUTO_RECIPE packet disabled since there's many exploits with it on the latest versions of minecraft
     # Make sure the packets listed are in capitals
     packets:
-    - AUTO_RECIPE
+      - AUTO_RECIPE
 
   # Should map tracking be cancelled?
   disable_map_tracking:
@@ -253,7 +236,7 @@ punish:
   # The commands that will be executed once a player reaches the maximum violation amount
   # (%nl% for new line)
   punish_commands:
-  - ban %player% Exploit Attempt
+    - ban %player% Exploit Attempt
 
 # Checks Settings
 checks:
@@ -265,7 +248,7 @@ checks:
   invalid_item:
 
     # Should we enable this check?
-    enabled: true
+    enabled: false
 
     # The maximum display name length (-1 to disable)
     max_displayname_length: 256
@@ -318,6 +301,11 @@ checks:
 
     # Should we enable this check?
     enabled: true
+    min_bytebuf_capacity: 0
+    min_bytebuf_refcnt: 1
+
+    # CoffeeProtect automatically assigns the best default value depending on your server
+    max_bytebuf_size: 65536
 
   # Invalid Packet Check
   # This checks for invalid packet size
@@ -325,6 +313,9 @@ checks:
 
     # Should we enable this check?
     enabled: true
+
+    # The maximum string length allowed
+    max_string_length: 2039
 
   # Invalid Chat Check
   # This checks for invalid chat messages
@@ -339,6 +330,12 @@ checks:
 
     # Should we enable this check?
     enabled: true
+
+    # Should we prevent certain methods that can allow a player to get the plugin list?
+    prevent_plugins_exploit: true
+
+    # The maximum completion input length allowed
+    max_input_length: 256
 
   # Invalid KeepAlive Check
   # This check for invalid keepalive packets that may lead to exploits
@@ -376,6 +373,7 @@ checks:
     enabled: true
 
     # The maximum sign text length allowed
+    # CoffeeProtect automatically assigns the best default value depending on your server
     max_length: 45
 
   # Packet Decoder Check
@@ -389,7 +387,7 @@ checks:
     min_bytebuf_refcnt: 1
 
     # CoffeeProtect automatically assigns the best default value depending on your server
-    max_bytebuf_size: 6144
+    max_bytebuf_size: 65536
 
   # Invalid Position Check
   # This checks for invalid position packets
@@ -415,9 +413,9 @@ checks:
     enabled: true
 
     # The maximum packet rate
-    # Default is 200.0, which is around 800 packets per second depending on the packet rate settings
+    # Default is 220.0, which is around 800 packets per second depending on the packet rate settings
     # Feel free to increase or decrease this value depending on your settings and server environment
-    max_packet_rate: 200.0
+    max_packet_rate: 220.0
 
     # The reset time (In milliseconds) between rate resets
     # Default value is 1000 which is one second
@@ -445,13 +443,34 @@ checks:
       ABILITIES: 5.0
       ENTITY_ACTION: 2.0
       TAB_COMPLETE: 3.25
-      CUSTOM_PAYLOAD: 0.5
+      CUSTOM_PAYLOAD: 0.75
       WINDOW_CLICK: 1.25
       CLIENT_COMMAND: 5.0
       BLOCK_DIG: 0.75
 
     # Should we time out the player instead of punishing?
     timeout: true
+
+  # Invalid Vehicle Check
+  # This checks for invalid steer vehicle packets
+  invalid_steer_vehicle:
+
+    # Should we enable this check?
+    enabled: true
+
+  # Invalid Spectate Check
+  # This checks for invalid spectate packets
+  invalid_spectate:
+
+    # Should we enable this check?
+    enabled: true
+
+  # Invalid Abilities Check
+  # This checks for invalid abilities packets
+  invalid_abilities:
+
+    # Should we enable this check?
+    enabled: true
 
   # Self Damage Check
   # This checks if the player damages himself
