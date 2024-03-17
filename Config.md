@@ -213,6 +213,7 @@ settings:
   # Should UUID spoofing attempts be cancelled?
   # This fixes certain login exploits
   # NOTE: This is a heavy check during player login, you should only enable this if you're experiencing such exploits
+  # This is incompatible with Bedrock Players
   disable_uuid_spoof:
 
     # Should we enable this?
@@ -313,6 +314,24 @@ checks:
 
     # Should we enable this check?
     enabled: true
+
+    # Should we check for invalid doubles?
+    double: true
+
+    # Should we check for invalid floats?
+    float: true
+
+    # Should we check for invalid integers?
+    integer: true
+
+    # Should we check for invalid longs?
+    long: true
+
+    # Should we check for invalid bytes?
+    byte: true
+
+    # Should we check for invalid strings?
+    string: true
 
     # The maximum string length allowed
     max_string_length: 2039
