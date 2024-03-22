@@ -60,7 +60,7 @@ client_settings:
   # Client Brands that contain the following, Will be prevented from joining the server
   # NOTE: At least one value has to exist, If you want to disable this simply put something random
   banned_clients:
-    - cmclient
+  - cmclient
 
 # General Settings
 settings:
@@ -109,25 +109,25 @@ settings:
 
     # Commands listed below will be blocked
     commands:
-      - /$
-      - /skill
-      - /mv ^
-      - /mv help <
-      - /mvhelp <
-      - /multiverse-core:mv ^
-      - /to
-      - /fastasyncworldedit:to
-      - //calc
-      - //calculate
-      - //eval
-      - //evaluate
-      - //solve
-      - /execute
-      - /hd readtext
-      - /holo readtext
-      - /hologram readtext
-      - /holograms readtext
-      - /holographicdisplays readtext
+    - /$
+    - /skill
+    - /mv ^
+    - /mv help <
+    - /mvhelp <
+    - /multiverse-core:mv ^
+    - /to
+    - /fastasyncworldedit:to
+    - //calc
+    - //calculate
+    - //eval
+    - //evaluate
+    - //solve
+    - /execute
+    - /hd readtext
+    - /holo readtext
+    - /hologram readtext
+    - /holograms readtext
+    - /holographicdisplays readtext
 
   # Should invalid teleports be cancelled?
   # This fixes certain teleport exploits that can lead to server crashes
@@ -181,7 +181,7 @@ settings:
     # NOTE: It is highly recommended to keep the AUTO_RECIPE packet disabled since there's many exploits with it on the latest versions of minecraft
     # Make sure the packets listed are in capitals
     packets:
-      - AUTO_RECIPE
+    - AUTO_RECIPE
 
   # Should map tracking be cancelled?
   disable_map_tracking:
@@ -237,7 +237,7 @@ punish:
   # The commands that will be executed once a player reaches the maximum violation amount
   # (%nl% for new line)
   punish_commands:
-    - ban %player% Exploit Attempt
+  - ban %player% Exploit Attempt
 
 # Checks Settings
 checks:
@@ -249,7 +249,10 @@ checks:
   invalid_item:
 
     # Should we enable this check?
-    enabled: false
+    enabled: true
+
+    # The maximum NBT length (-1 to disable)
+    max_nbt_length: 25000
 
     # The maximum display name length (-1 to disable)
     max_displayname_length: 256
@@ -306,7 +309,7 @@ checks:
     min_bytebuf_refcnt: 1
 
     # CoffeeProtect automatically assigns the best default value depending on your server
-    max_bytebuf_size: 65536
+    max_bytebuf_size: 6144
 
   # Invalid Packet Check
   # This checks for invalid packet size
@@ -393,7 +396,7 @@ checks:
 
     # The maximum sign text length allowed
     # CoffeeProtect automatically assigns the best default value depending on your server
-    max_length: 45
+    max_length: 125
 
   # Packet Decoder Check
   # This checks for invalid packet data
@@ -406,7 +409,7 @@ checks:
     min_bytebuf_refcnt: 1
 
     # CoffeeProtect automatically assigns the best default value depending on your server
-    max_bytebuf_size: 65536
+    max_bytebuf_size: 6144
 
   # Invalid Position Check
   # This checks for invalid position packets
