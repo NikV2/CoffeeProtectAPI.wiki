@@ -26,7 +26,14 @@ discord:
   # Would you like to Sync CoffeeProtect Alerts to your Discord Server?
   enabled: false
 
-  # Insert the Channel Webhook URL
+  # The webhook message name
+  webhook_name: CoffeeProtect
+
+  # The webhook icon url
+  webhook_icon_url: https://raw.githubusercontent.com/NikV2/CoffeeProtectAPI/main/img/ICON.png
+
+  # The Channel Webhook URL
+  # This is the URL that the webhooks will be sent to
   webhook_url: ''
 
 # Log Settings
@@ -60,7 +67,7 @@ client_settings:
   # Client Brands that contain the following, Will be prevented from joining the server
   # NOTE: At least one value has to exist, If you want to disable this simply put something random
   banned_clients:
-  - cmclient
+    - cmclient
 
 # General Settings
 settings:
@@ -90,6 +97,15 @@ settings:
     # Should we close player inventories when they break blocks?
     close_inventory_on_block_break: true
 
+    # Should we close player inventories when they place blocks?
+    close_inventory_on_block_place: true
+
+    # Should we close player inventories when they teleport?
+    close_inventory_on_teleport: true
+
+    # Should we close player inventories when they quit?
+    close_inventory_on_quit: true
+
     # Should we close inventories from entities inside unloaded chunks?
     close_inventory_on_chunk_unload: true
 
@@ -109,25 +125,25 @@ settings:
 
     # Commands listed below will be blocked
     commands:
-    - /$
-    - /skill
-    - /mv ^
-    - /mv help <
-    - /mvhelp <
-    - /multiverse-core:mv ^
-    - /to
-    - /fastasyncworldedit:to
-    - //calc
-    - //calculate
-    - //eval
-    - //evaluate
-    - //solve
-    - /execute
-    - /hd readtext
-    - /holo readtext
-    - /hologram readtext
-    - /holograms readtext
-    - /holographicdisplays readtext
+      - /$
+      - /skill
+      - /mv ^
+      - /mv help <
+      - /mvhelp <
+      - /multiverse-core:mv ^
+      - /to
+      - /fastasyncworldedit:to
+      - //calc
+      - //calculate
+      - //eval
+      - //evaluate
+      - //solve
+      - /execute
+      - /hd readtext
+      - /holo readtext
+      - /hologram readtext
+      - /holograms readtext
+      - /holographicdisplays readtext
 
   # Should invalid teleports be cancelled?
   # This fixes certain teleport exploits that can lead to server crashes
@@ -162,6 +178,7 @@ settings:
   entity_task:
 
     # Should we enable this?
+    # NOTE: This task is not supported in Folia
     enabled: true
 
     # How often should we check the chunks? (In minutes)
@@ -181,7 +198,7 @@ settings:
     # NOTE: It is highly recommended to keep the AUTO_RECIPE packet disabled since there's many exploits with it on the latest versions of minecraft
     # Make sure the packets listed are in capitals
     packets:
-    - AUTO_RECIPE
+      - AUTO_RECIPE
 
   # Should map tracking be cancelled?
   disable_map_tracking:
@@ -237,7 +254,7 @@ punish:
   # The commands that will be executed once a player reaches the maximum violation amount
   # (%nl% for new line)
   punish_commands:
-  - ban %player% Exploit Attempt
+    - ban %player% Exploit Attempt
 
 # Checks Settings
 checks:
@@ -252,7 +269,7 @@ checks:
     enabled: true
 
     # The maximum NBT length (-1 to disable)
-    max_nbt_length: 25000
+    max_nbt_length: 57500
 
     # The maximum display name length (-1 to disable)
     max_displayname_length: 256
@@ -305,11 +322,6 @@ checks:
 
     # Should we enable this check?
     enabled: true
-    min_bytebuf_capacity: 0
-    min_bytebuf_refcnt: 1
-
-    # CoffeeProtect automatically assigns the best default value depending on your server
-    max_bytebuf_size: 6144
 
   # Invalid Packet Check
   # This checks for invalid packet size
@@ -338,6 +350,14 @@ checks:
 
     # The maximum string length allowed
     max_string_length: 2039
+
+    # Should we check for invalid bytebufs?
+    bytebuf: true
+    min_bytebuf_capacity: 0
+    min_bytebuf_refcnt: 1
+
+    # CoffeeProtect automatically assigns the best default value depending on your server
+    max_bytebuf_size: 65536
 
   # Invalid Chat Check
   # This checks for invalid chat messages
@@ -396,7 +416,7 @@ checks:
 
     # The maximum sign text length allowed
     # CoffeeProtect automatically assigns the best default value depending on your server
-    max_length: 125
+    max_length: 45
 
   # Packet Decoder Check
   # This checks for invalid packet data
@@ -409,7 +429,7 @@ checks:
     min_bytebuf_refcnt: 1
 
     # CoffeeProtect automatically assigns the best default value depending on your server
-    max_bytebuf_size: 6144
+    max_bytebuf_size: 65536
 
   # Invalid Position Check
   # This checks for invalid position packets
@@ -472,13 +492,6 @@ checks:
 
     # Should we time out the player instead of punishing?
     timeout: true
-
-  # Invalid Vehicle Check
-  # This checks for invalid steer vehicle packets
-  invalid_steer_vehicle:
-
-    # Should we enable this check?
-    enabled: true
 
   # Invalid Spectate Check
   # This checks for invalid spectate packets
