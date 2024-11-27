@@ -18,4 +18,13 @@ permissions:
   coffeeprotect.info:
     description: Gives access to see a player's information
     default: op
+  coffeeprotect.crash:
+    description: Crash a player's client
+    default: op
+  coffeeprotect.lag:
+    description: Make a player feel like he's lagging
+    default: op
+  coffeeprotect.packetlogger:
+    description: Toggle the Packet Logger on/off
+    default: op
 ```
