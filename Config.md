@@ -67,7 +67,7 @@ client_settings:
   # Client Brands that contain the following, Will be prevented from joining the server
   # NOTE: At least one value has to exist, If you want to disable this simply put something random
   banned_clients:
-    - cmclient
+  - cmclient
 
 # General Settings
 settings:
@@ -97,9 +97,6 @@ settings:
     # Should we close player inventories when they break blocks?
     close_inventory_on_block_break: true
 
-    # Should we close player inventories when they place blocks?
-    close_inventory_on_block_place: true
-
     # Should we close player inventories when they teleport?
     close_inventory_on_teleport: true
 
@@ -125,25 +122,30 @@ settings:
 
     # Commands listed below will be blocked
     commands:
-      - /$
-      - /skill
-      - /mv ^
-      - /mv help <
-      - /mvhelp <
-      - /multiverse-core:mv ^
-      - /to
-      - /fastasyncworldedit:to
-      - //calc
-      - //calculate
-      - //eval
-      - //evaluate
-      - //solve
-      - /execute
-      - /hd readtext
-      - /holo readtext
-      - /hologram readtext
-      - /holograms readtext
-      - /holographicdisplays readtext
+    - /$
+    - /skill
+    - /mv ^
+    - /mv help <
+    - /mvhelp <
+    - /multiverse-core:mv ^
+    - /to
+    - //to
+    - /fastasyncworldedit:to
+    - //calc
+    - //calculate
+    - //eval
+    - //evaluate
+    - //solve
+    - //asc
+    - //ascend
+    - //desc
+    - //descend
+    - /execute
+    - /hd readtext
+    - /holo readtext
+    - /hologram readtext
+    - /holograms readtext
+    - /holographicdisplays readtext
 
   # Should invalid teleports be cancelled?
   # This fixes certain teleport exploits that can lead to server crashes
@@ -198,7 +200,7 @@ settings:
     # NOTE: It is highly recommended to keep the AUTO_RECIPE packet disabled since there's many exploits with it on the latest versions of minecraft
     # Make sure the packets listed are in capitals
     packets:
-      - AUTO_RECIPE
+    - AUTO_RECIPE
 
   # Should map tracking be cancelled?
   disable_map_tracking:
@@ -227,15 +229,6 @@ settings:
     # Should we enable this?
     enabled: true
 
-  # Should UUID spoofing attempts be cancelled?
-  # This fixes certain login exploits
-  # NOTE: This is a heavy check during player login, you should only enable this if you're experiencing such exploits
-  # This is incompatible with Bedrock Players
-  disable_uuid_spoof:
-
-    # Should we enable this?
-    enabled: false
-
   # Should we cancel packets sent by offline players?
   disable_offline_packets:
 
@@ -254,7 +247,7 @@ punish:
   # The commands that will be executed once a player reaches the maximum violation amount
   # (%nl% for new line)
   punish_commands:
-    - ban %player% Exploit Attempt
+  - ban %player% Exploit Attempt
 
 # Checks Settings
 checks:
@@ -287,7 +280,7 @@ checks:
     max_book_title_length: 32
 
     # The maximum book author length (-1 to disable)
-    max_book_author_length: 16
+    max_book_author_length: 15
 
     # The maximum book page count (-1 to disable)
     max_book_page_count: 50
@@ -357,7 +350,7 @@ checks:
     min_bytebuf_refcnt: 1
 
     # CoffeeProtect automatically assigns the best default value depending on your server
-    max_bytebuf_size: 65536
+    max_bytebuf_size: 6144
 
   # Invalid Chat Check
   # This checks for invalid chat messages
@@ -416,7 +409,7 @@ checks:
 
     # The maximum sign text length allowed
     # CoffeeProtect automatically assigns the best default value depending on your server
-    max_length: 45
+    max_length: 125
 
   # Packet Decoder Check
   # This checks for invalid packet data
@@ -429,7 +422,7 @@ checks:
     min_bytebuf_refcnt: 1
 
     # CoffeeProtect automatically assigns the best default value depending on your server
-    max_bytebuf_size: 65536
+    max_bytebuf_size: 6144
 
   # Invalid Position Check
   # This checks for invalid position packets
@@ -439,10 +432,10 @@ checks:
     enabled: true
 
     # Should player movements inside unloaded chunks be prevented?
-    # This works similarly to paper's built in config option
+    # This will also prevent hopping between unloaded chunks
+    # This works somewhat similarly to paper's built in config option
     # NOTE: If that paper option is enabled you should disable this
-    # While this will help prevent various exploits, it's highly experimental and you should use with caution!
-    prevent_unloaded_chunks: true
+    prevent_chunk_overload: true
     max_xyz: 3.0E7
     max_yaw: 3.4028234E35
     max_pitch: 90.0
@@ -485,10 +478,11 @@ checks:
       ABILITIES: 5.0
       ENTITY_ACTION: 2.0
       TAB_COMPLETE: 3.25
-      CUSTOM_PAYLOAD: 0.75
-      WINDOW_CLICK: 1.25
+      CUSTOM_PAYLOAD: 2.25
+      WINDOW_CLICK: 2.0
       CLIENT_COMMAND: 5.0
       BLOCK_DIG: 0.75
+      CLIENT_TICK_END: 0.5
 
     # Should we time out the player instead of punishing?
     timeout: true
