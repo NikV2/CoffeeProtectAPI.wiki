@@ -106,6 +106,9 @@ settings:
     # Should we close inventories from entities inside unloaded chunks?
     close_inventory_on_chunk_unload: true
 
+    # Should we close player vehicle inventories when they quit?
+    close_vehicle_inventory_on_quit: true
+
   # Should certain commands be disabled?
   # This can help prevent exploits due to certain plugin issues
   disable_commands:
@@ -173,6 +176,9 @@ settings:
     # NOTE: This is not needed if your server is up to date, especially if you're using Paper they will most likely be fixed
     # However this will act as an additional layer of protection
     piston_fix: true
+
+    # Should we check for a certain dispenser crash method?
+    dispenser_fix: true
 
   # Should we check for big amounts of entities within chunks?
   # NOTE: This will only check for non living entities such as Snowballs, Boats e.t.c
@@ -342,7 +348,7 @@ checks:
     string: true
 
     # The maximum string length allowed
-    max_string_length: 2039
+    max_string_length: 2031
 
     # Should we check for invalid bytebufs?
     bytebuf: true
@@ -358,6 +364,9 @@ checks:
 
     # Should we enable this check?
     enabled: true
+
+    # The maximum chat input length allowed
+    max_input_length: 256
 
   # Invalid Tab Complete Check
   # This checks for invalid tab complete packets
@@ -385,6 +394,12 @@ checks:
 
     # Should we enable this check?
     enabled: true
+
+    # Should we prevent lectern inventories?
+    prevent_lectern_inventory: true
+
+    # Should we prevent swap actions in plugin GUIs?
+    prevent_swaps_in_gui: true
 
   # Invalid Settings
   # This checks for invalid settings packets
@@ -486,6 +501,16 @@ checks:
 
     # Should we time out the player instead of punishing?
     timeout: true
+
+  # Invalid Block Placement Check
+  # This checks for invalid block placement packets
+  invalid_block_placement:
+
+    # Should we enable this check?
+    enabled: true
+
+    # The maximum place distance allowed
+    max_distance: 25
 
   # Invalid Spectate Check
   # This checks for invalid spectate packets
