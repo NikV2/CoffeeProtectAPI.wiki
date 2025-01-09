@@ -180,20 +180,23 @@ settings:
     # Should we check for a certain dispenser crash method?
     dispenser_fix: true
 
-  # Should we check for big amounts of entities within chunks?
+  # Should we check for large amounts of entities within chunks?
   # NOTE: This will only check for non living entities such as Snowballs, Boats e.t.c
   # This can help prevent crashes due to players abusing throable entities or vehicles
-  entity_task:
+  entity_limit:
 
     # Should we enable this?
-    # NOTE: This task is not supported in Folia
+    # NOTE: This is not supported on Folia
     enabled: true
 
-    # How often should we check the chunks? (In minutes)
-    interval: 7
+    # Should we use an asynchronous task to check for entities in loaded chunks?
+    # Enable this if you need additional protection
+    task: false
+
+    # How often should the task run? (In seconds)
+    task_interval: 30
 
     # The maximum amount of non living entities allowed in a chunk
-    # NOTE: Feel free to lower this on low-end hardware
     maximum_amount: 100
 
   # Should certain packets be blacklisted?
