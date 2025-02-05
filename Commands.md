@@ -8,6 +8,8 @@
 
 /coffeeprotect reload - Reload the plugin
 
-/coffeeprotect crash <player> - Crash a player's client (Note that certain modern clients are not affected by this)
+/coffeeprotect troll <player> <method> - Troll a player
 
 /coffeeprotect packetlogger <start/stop> - Toggle the Packet Logger on/off
+
+/coffeeprotect disconnect <player> - Disconnect a player from the server
