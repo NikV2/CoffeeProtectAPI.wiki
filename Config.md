@@ -69,180 +69,247 @@ client_settings:
   banned_clients:
   - cmclient
 
-# General Settings
-settings:
+# Packet Decoder
+# CoffeeProtect uses its own custom ByteBuf reader that runs before any other Packet Listener or Decoder
+# This is very powerful since we can read, decode and check packets
+# Before PacketEvents, ViaVersion or even our Checks
+packet_decoder:
 
-  # Should we validate certain actions and conditions in order to prevent exploits?
-  # This will validate actions such as inventory actions while teleporting
-  action_validator:
+  # Should we enable this?
+  enabled: true
 
-    # Should we enable this?
-    enabled: true
+  # Should we inject players asynchronously?
+  inject_async: true
 
-    # Should we eject players with invalid vehicle status?
-    invalid_vehicle: true
+  # Should we prevent null addresses?
+  disable_null_address: true
 
-    # Should we kick for invalid player status?
-    invalid_player_status: true
+  # The minimum ByteBuf capacity
+  min_bytebuf_capacity: 0
 
-    # The maximum projectile velocity allowed
-    maximum_projectile_velocity: 15.0
+  # The minimum ByteBuf refcnt
+  min_bytebuf_refcnt: 1
 
-    # The delay between shear usages (In milliseconds)
-    shear_delay: 500
+  # CoffeeProtect automatically assigns the best default value depending on your server
+  # This value may be modified within the decoder automatically
+  # NOTE: If you've recently changed your server version
+  # You should reset this file
+  max_bytebuf_size: 6144
 
-    # The delay between container opening (In milliseconds)
-    container_open_delay: 100
+  # The maximum ByteBuf rate multiplier
+  # CoffeeProtect uses the max bytebuf size above as a default value
+  # Multiplied by this amount to use for a maximum ByteBuf rate
+  # Feel free to set this higher if you want it to be less strict
+  max_bytebuf_rate_multiplier: 10
 
-    # Should we close player inventories when they break blocks?
-    close_inventory_on_block_break: true
+  # Should we flag for this?
+  flag: true
 
-    # Should we close player inventories when they teleport?
-    close_inventory_on_teleport: true
+# Packet Limiter
+# This checks if the player sends too many packets within a time period
+packet_limiter:
 
-    # Should we close player inventories when they quit?
-    close_inventory_on_quit: true
+  # Should we enable this?
+  enabled: true
 
-    # Should we close inventories from entities inside unloaded chunks?
-    close_inventory_on_chunk_unload: true
+  # The maximum packet rate
+  # Default is 220.0, which is around 800 packets per second depending on the packet rate settings
+  # Feel free to increase or decrease this value depending on your settings and server environment
+  max_packet_rate: 220.0
 
-    # Should we close player vehicle inventories when they quit?
-    close_vehicle_inventory_on_quit: true
+  # The reset time (In milliseconds) between rate resets
+  # Default value is 1000 which is one second
+  reset_time: 1000
 
-  # Should certain commands be disabled?
-  # This can help prevent exploits due to certain plugin issues
-  disable_commands:
+  # Packet rate settings
+  # The default values are the recommended ones, but feel free to add, remove or modify any values
+  # NOTE: The default packet rate amount for packets not listed here is 1.0
+  # CoffeeProtect's Checks may modify the packet rate automatically in order to fix certain exploits
+  packet_rates:
+    PLAYER_FLYING: 0.125
+    PLAYER_POSITION: 0.125
+    PLAYER_POSITION_AND_ROTATION: 0.125
+    PLAYER_ROTATION: 0.125
+    CLIENT_SETTINGS: 0.5
+    PONG: 0.05
+    WINDOW_CONFIRMATION: 0.05
+    PLAYER_BLOCK_PLACEMENT: 0.5
+    USE_ITEM: 0.5
+    ANIMATION: 0.5
+    INTERACT_ENTITY: 0.5
+    STEER_VEHICLE: 0.125
+    VEHICLE_MOVE: 0.125
+    UPDATE_SIGN: 15.0
+    CRAFT_RECIPE_REQUEST: 20.0
+    PLAYER_ABILITIES: 5.0
+    ENTITY_ACTION: 2.0
+    TAB_COMPLETE: 3.25
+    PLUGIN_MESSAGE: 10.0
+    CLIENT_TICK_END: 0.125
+    CLICK_WINDOW: 0.75
+    CREATIVE_INVENTORY_ACTION: 0.15
+    CHAT_MESSAGE: 7.5
+    CHAT_COMMAND: 7.5
+    CHAT_COMMAND_UNSIGNED: 7.5
+    PLAYER_DIGGING: 0.75
+    EDIT_BOOK: 20.0
 
-    # Should we enable this?
-    enabled: true
+# Should we validate certain actions?
+# This will check for certain actions that may allow duping or certain exploits to occur
+action_validator:
 
-    # All commands sent in a delay smaller than this amount will be cancelled (In milliseconds)
-    # NOTE: This is for all commands, not just disabled ones
-    cooldown: 200
+  # Should we enable this?
+  enabled: true
 
-    # What should we replace the disabled command with?
-    replace: /help
+  # Should we disable map tracking?
+  disable_map_tracking: true
 
-    # Commands listed below will be blocked
-    commands:
-    - /$
-    - /skill
-    - /mv ^
-    - /mv help <
-    - /mvhelp <
-    - /multiverse-core:mv ^
-    - /to
-    - //to
-    - /fastasyncworldedit:to
-    - //calc
-    - //calculate
-    - //eval
-    - //evaluate
-    - //solve
-    - //asc
-    - //ascend
-    - //desc
-    - //descend
-    - /execute
-    - /hd readtext
-    - /holo readtext
-    - /hologram readtext
-    - /holograms readtext
-    - /holographicdisplays readtext
+  # Should we eject players with invalid vehicle status?
+  invalid_vehicle: true
 
-  # Should invalid teleports be cancelled?
-  # This fixes certain teleport exploits that can lead to server crashes
-  disable_invalid_teleports:
+  # Should we kick for invalid player status?
+  invalid_player_status: true
 
-    # Should we enable this?
-    enabled: true
+  # The maximum projectile velocity allowed
+  maximum_projectile_velocity: 15.0
 
-    # The delay between portal teleportations (In milliseconds)
-    portal_delay: 1000
+  # The delay between shear usages (In milliseconds)
+  shear_delay: 500
 
-    # The delay between validating and processing portal teleportations (In ticks)
-    validation_delay: 15
-
-  # Should we prevent certain exploits with redstone?
-  redstone:
-
-    # Should we enable this?
-    enabled: true
-
-    # Should we check for a certain trapdoor redstone crash method?
-    trapdoor_fix: true
-
-    # Should we check for certain piston exploits that allow duplication glitches to occur?
-    # NOTE: This is not needed if your server is up to date, especially if you're using Paper they will most likely be fixed
-    # However this will act as an additional layer of protection
-    piston_fix: true
-
-    # Should we check for a certain dispenser crash method?
-    dispenser_fix: true
-
-  # Should we check for large amounts of entities within chunks?
-  # NOTE: This will only check for non living entities such as Snowballs, Boats e.t.c
-  # This can help prevent crashes due to players abusing throable entities or vehicles
-  entity_limit:
-
-    # Should we enable this?
-    # NOTE: This is not supported on Folia
-    enabled: true
-
-    # Should we use an asynchronous task to check for entities in loaded chunks?
-    # Enable this if you need additional protection
-    task: false
-
-    # How often should the task run? (In seconds)
-    task_interval: 30
-
-    # The maximum amount of non living entities allowed in a chunk
-    maximum_amount: 100
-
-  # Should certain packets be blacklisted?
-  disable_packets:
-
-    # Should we enable this?
-    enabled: false
-
-    # Packets listed below will be cancelled
-    # NOTE: It is highly recommended to keep the AUTO_RECIPE packet disabled since there's many exploits with it on the latest versions of minecraft
-    # Make sure the packets listed are in capitals
-    packets:
-    - AUTO_RECIPE
-
-  # Should map tracking be cancelled?
-  disable_map_tracking:
-
-    # Should we enable this?
-    enabled: true
-
-  # Should invalid block placements be cancelled?
-  # This fixes a block placing exploit found in the newer versions of Minecraft that allows players to build in the air
-  disable_invalid_placements:
-
-    # Should we enable this?
-    enabled: true
-
-  # Should disconnecting force the player to eject?
-  # This fixes a rare issue that occurs with certain Protocol plugins and can lead to exploits
-  disable_vehicle_disconnect:
-
-    # Should we enable this?
-    enabled: true
+  # The delay between container opening (In milliseconds)
+  container_open_delay: 100
 
   # Should login attempts with null addresses be cancelled?
   # This fixes certain login exploits
-  disable_null_address:
+  disable_null_address: true
 
-    # Should we enable this?
-    enabled: true
+  # Should certain block placements be cancelled?
+  # This fixes a block placing exploit found in the newer versions of Minecraft that allows players to build in the air
+  disable_air_placements: true
 
-  # Should we cancel packets sent by offline players?
-  disable_offline_packets:
+  # Should we eject player vehicles when they quit?
+  # This fixes a rare issue that occurs with certain Protocol plugins and can lead to exploits
+  eject_vehicle_on_quit: true
 
-    # Should we enable this?
-    enabled: true
+  # Should we close player inventories when they break blocks?
+  close_inventory_on_block_break: true
+
+  # Should we close player inventories when they teleport?
+  close_inventory_on_teleport: true
+
+  # Should we close player inventories when they quit?
+  close_inventory_on_quit: true
+
+  # Should we close inventories from entities inside unloaded chunks?
+  close_inventory_on_chunk_unload: true
+
+  # Should we close player vehicle inventories when they quit?
+  close_vehicle_inventory_on_quit: true
+
+# Should we validate teleports?
+# This fixes certain teleport exploits that can lead to certain exploits or duping
+teleport_validator:
+
+  # Should we enable this?
+  enabled: true
+
+  # The delay between portal teleportations (In milliseconds)
+  portal_delay: 1000
+
+  # The delay between validating and processing portal teleportations (In ticks)
+  validation_delay: 15
+
+# Should we prevent certain exploits with redstone?
+redstone:
+
+  # Should we enable this?
+  enabled: true
+
+  # Should we check for a certain trapdoor redstone crash method?
+  trapdoor_fix: true
+
+  # Should we check for certain piston exploits that allow duplication glitches to occur?
+  # NOTE: This is not needed if your server is up to date, especially if you're using Paper they will most likely be fixed
+  # However this will act as an additional layer of protection
+  piston_fix: true
+
+  # Should we check for a certain dispenser crash method?
+  dispenser_fix: true
+
+# Should we check for large amounts of entities within chunks?
+# NOTE: This will only check for non living entities such as Snowballs, Boats e.t.c
+# This can help prevent crashes due to players abusing throable entities or vehicles
+entity_limit:
+
+  # Should we enable this?
+  # NOTE: This is not supported on Folia
+  enabled: true
+
+  # Should we use an asynchronous task to check for entities in loaded chunks?
+  # Enable this if you need additional protection
+  task: false
+
+  # How often should the task run? (In seconds)
+  task_interval: 30
+
+  # The maximum amount of non living entities allowed in a chunk
+  maximum_amount: 100
+
+# Should certain packets be blacklisted?
+disabled_packets:
+
+  # Should we enable this?
+  enabled: false
+
+  # Packets listed below will be cancelled
+  # Make sure the packets listed are in capitals
+  packets:
+  - CRAFT_RECIPE_REQUEST
+
+# Should certain commands be disabled?
+# This can help prevent exploits due to certain plugin exploits
+disabled_commands:
+
+  # Should we enable this?
+  enabled: true
+
+  # All commands sent in a delay smaller than this amount will be cancelled (In milliseconds)
+  # NOTE: This is for all commands, not just disabled ones
+  cooldown: 250
+
+  # What should we replace the disabled command with?
+  replace: /help
+
+  # Commands listed below will be blocked
+  commands:
+  - /$
+  - /skill
+  - /mv ^
+  - /mv (f?
+  - /mvh .*
+  - /mv help <
+  - /mvhelp <
+  - /multiverse-core:mv ^
+  - /to
+  - //to
+  - /fastasyncworldedit:to
+  - //calc
+  - //calculate
+  - //eval
+  - //evaluate
+  - //solve
+  - //asc
+  - //ascend
+  - //desc
+  - //descend
+  - /execute
+  - /promote * a
+  - /pay * a a
+  - /hd readtext
+  - /holo readtext
+  - /hologram readtext
+  - /holograms readtext
+  - /holographicdisplays readtext
 
 # Punish Settings
 punish:
@@ -253,22 +320,45 @@ punish:
   # How often should we clear the player violations? (In minutes)
   violation_reset_interval: 5
 
+  # Should we disconnect the player before executing our commands?
+  # It's highly recommended you keep this setting to true
+  # Do not touch this unless you know what you're doing
+  disconnect: true
+
   # The commands that will be executed once a player reaches the maximum violation amount
   # (%nl% for new line)
   punish_commands:
   - ban %player% Exploit Attempt
+
+# General Settings
+settings:
+
+  # Should we cancel invalid packets?
+  # This fixes an issue where players can send invalid packets
+  # To mess with our packet listener or cause damage to the server
+  prevent_invalid_packets: true
+
+  # Should invalid keep alive packets be cancelled?
+  disable_invalid_keepalives: true
+
+  # Should we cancel packets sent by offline players?
+  disable_offline_packets: true
 
 # Checks Settings
 checks:
 
   # Invalid Item Check
   # This checks for invalid items
-  # NOTE: If your server uses any type of custom items plugin that modify the vanilla values
+  # NOTE: CoffeeProtect automatically assigns the best default values depending on your server
+  # If your server uses any type of custom items plugin that modify the vanilla values
   # You should disable this check or customize it to fit your server
   invalid_item:
 
     # Should we enable this check?
     enabled: true
+
+    # Should we modify and remove all ASCII values from books?
+    fix_books: true
 
     # The maximum NBT length (-1 to disable)
     max_nbt_length: 57500
@@ -283,7 +373,13 @@ checks:
     max_stack_size: 64
 
     # The maximum durability (-1 to disable)
-    max_durability: 32767
+    max_durability: 32000
+
+    # The maximum color size (-1 to disable)
+    max_color_size: 255
+
+    # The minimum color size (-1 to disable)
+    min_color_size: 0
 
     # The maximum book title length (-1 to disable)
     max_book_title_length: 32
@@ -291,11 +387,14 @@ checks:
     # The maximum book author length (-1 to disable)
     max_book_author_length: 15
 
-    # The maximum book page count (-1 to disable)
-    max_book_page_count: 50
+    # The maximum book pages (-1 to disable)
+    max_book_pages: 50
 
     # The maximum book page bytes (-1 to disable)
     max_book_page_bytes: 300
+
+    # The maximum banner patterns (-1 to disable)
+    max_banner_patterns: 50
 
     # The maximum firework data (-1 to disable)
     max_firework_data: 12
@@ -325,41 +424,15 @@ checks:
     # Should we enable this check?
     enabled: true
 
-  # Invalid Packet Check
-  # This checks for invalid packet size
-  invalid_packet:
+    # The maximum payload length
+    max_payload_length: 21500
+
+  # Invalid Sequence Check
+  # This checks for invalid packet sequence
+  invalid_sequence:
 
     # Should we enable this check?
     enabled: true
-
-    # Should we check for invalid doubles?
-    double: true
-
-    # Should we check for invalid floats?
-    float: true
-
-    # Should we check for invalid integers?
-    integer: true
-
-    # Should we check for invalid longs?
-    long: true
-
-    # Should we check for invalid bytes?
-    byte: true
-
-    # Should we check for invalid strings?
-    string: true
-
-    # The maximum string length allowed
-    max_string_length: 2031
-
-    # Should we check for invalid bytebufs?
-    bytebuf: true
-    min_bytebuf_capacity: 0
-    min_bytebuf_refcnt: 1
-
-    # CoffeeProtect automatically assigns the best default value depending on your server
-    max_bytebuf_size: 6144
 
   # Invalid Chat Check
   # This checks for invalid chat messages
@@ -383,13 +456,6 @@ checks:
 
     # The maximum completion input length allowed
     max_input_length: 256
-
-  # Invalid KeepAlive Check
-  # This check for invalid keepalive packets that may lead to exploits
-  invalid_keepalive:
-
-    # Should we enable this check?
-    enabled: true
 
   # Invalid Window Click
   # This checks for invalid window click packets
@@ -418,6 +484,13 @@ checks:
     # Should we enable this check?
     enabled: true
 
+  # Invalid Pick Item
+  # This checks for invalid pick item packets
+  invalid_pick_item:
+
+    # Should we enable this check?
+    enabled: true
+
   # Invalid Sign
   # This checks for invalid sign packets
   invalid_sign:
@@ -425,22 +498,11 @@ checks:
     # Should we enable this check?
     enabled: true
 
+    # Should we modify and remove all ASCII values from signs?
+    fix_signs: true
+
     # The maximum sign text length allowed
-    # CoffeeProtect automatically assigns the best default value depending on your server
-    max_length: 125
-
-  # Packet Decoder Check
-  # This checks for invalid packet data
-  packet_decoder:
-
-    # Should we enable this check?
-    enabled: true
-    null_address: true
-    min_bytebuf_capacity: 0
-    min_bytebuf_refcnt: 1
-
-    # CoffeeProtect automatically assigns the best default value depending on your server
-    max_bytebuf_size: 6144
+    max_length: 47
 
   # Invalid Position Check
   # This checks for invalid position packets
@@ -454,56 +516,15 @@ checks:
     # This works somewhat similarly to paper's built in config option
     # NOTE: If that paper option is enabled you should disable this
     prevent_chunk_overload: true
-    max_xyz: 3.0E7
+
+    # The maximum X, Y and Z
+    max_xyz: 2.9999999E7
+
+    # The maximum yaw
     max_yaw: 3.4028234E35
+
+    # The maximum pitch
     max_pitch: 90.0
-
-  # Packet Limiter Check
-  # This checks if the player sends too many packets within a time period
-  packet_limiter:
-
-    # Should we enable this check?
-    enabled: true
-
-    # The maximum packet rate
-    # Default is 220.0, which is around 800 packets per second depending on the packet rate settings
-    # Feel free to increase or decrease this value depending on your settings and server environment
-    max_packet_rate: 220.0
-
-    # The reset time (In milliseconds) between rate resets
-    # Default value is 1000 which is one second
-    reset_time: 1000
-
-    # Packet rate settings
-    # The default values are the recommended ones, but feel free to add, remove or modify any values
-    # NOTE: The default packet rate amount for packets not listed here is 1.0
-    packet_rates:
-      FLYING: 0.125
-      POSITION: 0.125
-      POSITION_LOOK: 0.125
-      LOOK: 0.125
-      SETTINGS: 0.05
-      TRANSACTION: 0.05
-      PONG: 0.05
-      BLOCK_PLACE: 0.25
-      USE_ITEM: 0.25
-      ARM_ANIMATION: 0.25
-      USE_ENTITY: 0.25
-      STEER_VEHICLE: 0.125
-      VEHICLE_MOVE: 0.125
-      UPDATE_SIGN: 10.0
-      AUTO_RECIPE: 7.5
-      ABILITIES: 5.0
-      ENTITY_ACTION: 2.0
-      TAB_COMPLETE: 3.25
-      CUSTOM_PAYLOAD: 2.25
-      WINDOW_CLICK: 2.0
-      CLIENT_COMMAND: 5.0
-      BLOCK_DIG: 0.75
-      CLIENT_TICK_END: 0.5
-
-    # Should we time out the player instead of punishing?
-    timeout: true
 
   # Invalid Block Placement Check
   # This checks for invalid block placement packets
@@ -512,12 +533,19 @@ checks:
     # Should we enable this check?
     enabled: true
 
-    # The maximum place distance allowed
-    max_distance: 25
+    # The maximum placement distance
+    max_distance: 45
 
   # Invalid Spectate Check
   # This checks for invalid spectate packets
   invalid_spectate:
+
+    # Should we enable this check?
+    enabled: true
+
+  # Invalid Recipe Check
+  # This checks for invalid recipe packets
+  invalid_recipe:
 
     # Should we enable this check?
     enabled: true
@@ -529,9 +557,16 @@ checks:
     # Should we enable this check?
     enabled: true
 
-  # Self Damage Check
-  # This checks if the player damages himself
-  self_damage:
+  # Invalid Held Item Change Check
+  # This checks for invalid held item change packets
+  invalid_held_item_change:
+
+    # Should we enable this check?
+    enabled: true
+
+  # Invalid Interact Check
+  # This checks for invalid interact packets
+  invalid_interact:
 
     # Should we enable this check?
     enabled: true
