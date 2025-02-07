@@ -415,7 +415,9 @@ checks:
     max_potion_amplifier: 2
 
     # The maximum enchantment level (-1 to disable)
-    max_enchantment_level: 10
+    # NOTE: This is disabled by default since most servers
+    # Exceed the maximum enchantment level
+    max_enchantment_level: -1
 
   # Invalid Custom Payload Check
   # This checks for invalid custom payload packets
