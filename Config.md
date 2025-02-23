@@ -46,6 +46,11 @@ logs:
   # Supported types: YAML, MYSQL, SQLITE
   type: YAML
 
+  # How often should the log queue task run
+  # This is the task that updates and writes all the logs into your database
+  # NOTE: Interval is in minutes
+  queue_task_interval: 5
+
   # Logs older than this value of Days will be cleared
   clear_days: 5
 
@@ -67,7 +72,7 @@ client_settings:
   # Client Brands that contain the following, Will be prevented from joining the server
   # NOTE: At least one value has to exist, If you want to disable this simply put something random
   banned_clients:
-  - cmclient
+    - cmclient
 
 # Packet Decoder
 # CoffeeProtect uses its own custom ByteBuf reader that runs before any other Packet Listener or Decoder
@@ -94,7 +99,7 @@ packet_decoder:
   # This value may be modified within the decoder automatically
   # NOTE: If you've recently changed your server version
   # You should reset this file
-  max_bytebuf_size: 6144
+  max_bytebuf_size: 65536
 
   # The maximum ByteBuf rate multiplier
   # CoffeeProtect uses the max bytebuf size above as a default value
@@ -191,6 +196,9 @@ action_validator:
   # This fixes a rare issue that occurs with certain Protocol plugins and can lead to exploits
   eject_vehicle_on_quit: true
 
+  # Should we close player inventories that are unmatched?
+  close_inventory_on_unmatched_clicks: true
+
   # Should we close player inventories when they break blocks?
   close_inventory_on_block_break: true
 
@@ -205,6 +213,9 @@ action_validator:
 
   # Should we close player vehicle inventories when they quit?
   close_vehicle_inventory_on_quit: true
+
+  # Should we destroy invalid spawners that can cause damage to the server?
+  destroy_invalid_spawners: true
 
 # Should we validate teleports?
 # This fixes certain teleport exploits that can lead to certain exploits or duping
@@ -264,7 +275,7 @@ disabled_packets:
   # Packets listed below will be cancelled
   # Make sure the packets listed are in capitals
   packets:
-  - CRAFT_RECIPE_REQUEST
+    - CRAFT_RECIPE_REQUEST
 
 # Should certain commands be disabled?
 # This can help prevent exploits due to certain plugin exploits
@@ -282,34 +293,34 @@ disabled_commands:
 
   # Commands listed below will be blocked
   commands:
-  - /$
-  - /skill
-  - /mv ^
-  - /mv (f?
-  - /mvh .*
-  - /mv help <
-  - /mvhelp <
-  - /multiverse-core:mv ^
-  - /to
-  - //to
-  - /fastasyncworldedit:to
-  - //calc
-  - //calculate
-  - //eval
-  - //evaluate
-  - //solve
-  - //asc
-  - //ascend
-  - //desc
-  - //descend
-  - /execute
-  - /promote * a
-  - /pay * a a
-  - /hd readtext
-  - /holo readtext
-  - /hologram readtext
-  - /holograms readtext
-  - /holographicdisplays readtext
+    - /$
+    - /skill
+    - /mv ^
+    - /mv (f?
+    - /mvh .*
+    - /mv help <
+    - /mvhelp <
+    - /multiverse-core:mv ^
+    - /to
+    - //to
+    - /fastasyncworldedit:to
+    - //calc
+    - //calculate
+    - //eval
+    - //evaluate
+    - //solve
+    - //asc
+    - //ascend
+    - //desc
+    - //descend
+    - /execute
+    - /promote * a
+    - /pay * a a
+    - /hd readtext
+    - /holo readtext
+    - /hologram readtext
+    - /holograms readtext
+    - /holographicdisplays readtext
 
 # Punish Settings
 punish:
@@ -328,7 +339,7 @@ punish:
   # The commands that will be executed once a player reaches the maximum violation amount
   # (%nl% for new line)
   punish_commands:
-  - ban %player% Exploit Attempt
+    - ban %player% Exploit Attempt
 
 # General Settings
 settings:
@@ -338,8 +349,14 @@ settings:
   # To mess with our packet listener or cause damage to the server
   prevent_invalid_packets: true
 
+  # Should we prevent vanilla's anticheat logging?
+  disable_vanilla_anticheat_logging: true
+
   # Should invalid keep alive packets be cancelled?
   disable_invalid_keepalives: true
+
+  # Should invalid vehicle movements be cancelled?
+  disable_invalid_vehicle_movements: true
 
   # Should we cancel packets sent by offline players?
   disable_offline_packets: true
@@ -369,17 +386,20 @@ checks:
     # The maximum lore size (-1 to disable)
     max_lore_size: 64
 
+    # The maximum lore length (-1 to disable)
+    max_lore_length: 256
+
     # The maximum stack size (-1 to disable)
     max_stack_size: 64
 
     # The maximum durability (-1 to disable)
     max_durability: 32000
 
+    # The maximum custom model data (-1 to disable)
+    max_custom_model_data: 100000
+
     # The maximum color size (-1 to disable)
     max_color_size: 255
-
-    # The minimum color size (-1 to disable)
-    min_color_size: 0
 
     # The maximum book title length (-1 to disable)
     max_book_title_length: 32
@@ -388,7 +408,7 @@ checks:
     max_book_author_length: 15
 
     # The maximum book pages (-1 to disable)
-    max_book_pages: 50
+    max_book_pages: 100
 
     # The maximum book page bytes (-1 to disable)
     max_book_page_bytes: 300
@@ -413,6 +433,11 @@ checks:
 
     # The maximum potion amplifier (-1 to disable)
     max_potion_amplifier: 2
+
+    # The maximum enchantments size (-1 to disable)
+    # NOTE: This is disabled by default since most servers
+    # Exceed the maximum enchantments size
+    max_enchantments_size: -1
 
     # The maximum enchantment level (-1 to disable)
     # NOTE: This is disabled by default since most servers
@@ -493,6 +518,20 @@ checks:
     # Should we enable this check?
     enabled: true
 
+  # Invalid Entity Action
+  # This checks for invalid entity action packets
+  invalid_entity_action:
+
+    # Should we enable this check?
+    enabled: true
+
+  # Invalid Steer Vehicle
+  # This checks for invalid steer vehicle packets
+  invalid_steer_vehicle:
+
+    # Should we enable this check?
+    enabled: true
+
   # Invalid Sign
   # This checks for invalid sign packets
   invalid_sign:
@@ -548,6 +587,13 @@ checks:
   # Invalid Recipe Check
   # This checks for invalid recipe packets
   invalid_recipe:
+
+    # Should we enable this check?
+    enabled: true
+
+  # Invalid Select Trade Check
+  # This checks for invalid select trade packets
+  invalid_select_trade:
 
     # Should we enable this check?
     enabled: true
