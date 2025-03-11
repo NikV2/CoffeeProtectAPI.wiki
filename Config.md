@@ -72,7 +72,7 @@ client_settings:
   # Client Brands that contain the following, Will be prevented from joining the server
   # NOTE: At least one value has to exist, If you want to disable this simply put something random
   banned_clients:
-    - cmclient
+  - cmclient
 
 # Packet Decoder
 # CoffeeProtect uses its own custom ByteBuf reader that runs before any other Packet Listener or Decoder
@@ -85,6 +85,13 @@ packet_decoder:
 
   # Should we inject players asynchronously?
   inject_async: true
+
+  # Should we immediately disconnect the player?
+  # It's highly recommended you keep this enabled
+  disconnect: true
+
+  # Should we flag for this?
+  flag: true
 
   # Should we prevent null addresses?
   disable_null_address: true
@@ -99,16 +106,13 @@ packet_decoder:
   # This value may be modified within the decoder automatically
   # NOTE: If you've recently changed your server version
   # You should reset this file
-  max_bytebuf_size: 65536
+  max_bytebuf_size: 6144
 
   # The maximum ByteBuf rate multiplier
   # CoffeeProtect uses the max bytebuf size above as a default value
   # Multiplied by this amount to use for a maximum ByteBuf rate
   # Feel free to set this higher if you want it to be less strict
   max_bytebuf_rate_multiplier: 10
-
-  # Should we flag for this?
-  flag: true
 
 # Packet Limiter
 # This checks if the player sends too many packets within a time period
@@ -196,6 +200,10 @@ action_validator:
   # This fixes a rare issue that occurs with certain Protocol plugins and can lead to exploits
   eject_vehicle_on_quit: true
 
+  # Should we fix certain trident actions that can lead to duping?
+  # This fixes a known dupe method using tridents
+  trident_fix: true
+
   # Should we close player inventories that are unmatched?
   close_inventory_on_unmatched_clicks: true
 
@@ -275,7 +283,7 @@ disabled_packets:
   # Packets listed below will be cancelled
   # Make sure the packets listed are in capitals
   packets:
-    - CRAFT_RECIPE_REQUEST
+  - CRAFT_RECIPE_REQUEST
 
 # Should certain commands be disabled?
 # This can help prevent exploits due to certain plugin exploits
@@ -293,34 +301,34 @@ disabled_commands:
 
   # Commands listed below will be blocked
   commands:
-    - /$
-    - /skill
-    - /mv ^
-    - /mv (f?
-    - /mvh .*
-    - /mv help <
-    - /mvhelp <
-    - /multiverse-core:mv ^
-    - /to
-    - //to
-    - /fastasyncworldedit:to
-    - //calc
-    - //calculate
-    - //eval
-    - //evaluate
-    - //solve
-    - //asc
-    - //ascend
-    - //desc
-    - //descend
-    - /execute
-    - /promote * a
-    - /pay * a a
-    - /hd readtext
-    - /holo readtext
-    - /hologram readtext
-    - /holograms readtext
-    - /holographicdisplays readtext
+  - /$
+  - /skill
+  - /mv ^
+  - /mv (f?
+  - /mvh .*
+  - /mv help <
+  - /mvhelp <
+  - /multiverse-core:mv ^
+  - /to
+  - //to
+  - /fastasyncworldedit:to
+  - //calc
+  - //calculate
+  - //eval
+  - //evaluate
+  - //solve
+  - //asc
+  - //ascend
+  - //desc
+  - //descend
+  - /execute
+  - /promote * a
+  - /pay * a a
+  - /hd readtext
+  - /holo readtext
+  - /hologram readtext
+  - /holograms readtext
+  - /holographicdisplays readtext
 
 # Punish Settings
 punish:
@@ -339,7 +347,7 @@ punish:
   # The commands that will be executed once a player reaches the maximum violation amount
   # (%nl% for new line)
   punish_commands:
-    - ban %player% Exploit Attempt
+  - ban %player% Exploit Attempt
 
 # General Settings
 settings:
@@ -408,7 +416,7 @@ checks:
     max_book_author_length: 15
 
     # The maximum book pages (-1 to disable)
-    max_book_pages: 100
+    max_book_pages: 50
 
     # The maximum book page bytes (-1 to disable)
     max_book_page_bytes: 300
