@@ -72,7 +72,7 @@ client_settings:
   # Client Brands that contain the following, Will be prevented from joining the server
   # NOTE: At least one value has to exist, If you want to disable this simply put something random
   banned_clients:
-  - cmclient
+    - cmclient
 
 # Packet Decoder
 # CoffeeProtect uses its own custom ByteBuf reader that runs before any other Packet Listener or Decoder
@@ -106,7 +106,7 @@ packet_decoder:
   # This value may be modified within the decoder automatically
   # NOTE: If you've recently changed your server version
   # You should reset this file
-  max_bytebuf_size: 6144
+  max_bytebuf_size: 65536
 
   # The maximum ByteBuf rate multiplier
   # CoffeeProtect uses the max bytebuf size above as a default value
@@ -153,7 +153,7 @@ packet_limiter:
     PLAYER_ABILITIES: 5.0
     ENTITY_ACTION: 2.0
     TAB_COMPLETE: 3.25
-    PLUGIN_MESSAGE: 10.0
+    PLUGIN_MESSAGE: 3.25
     CLIENT_TICK_END: 0.125
     CLICK_WINDOW: 0.75
     CREATIVE_INVENTORY_ACTION: 0.15
@@ -196,13 +196,16 @@ action_validator:
   # This fixes a block placing exploit found in the newer versions of Minecraft that allows players to build in the air
   disable_air_placements: true
 
+  # Should we cancel certain spawn eggs that can cause damage to the server?
+  invalid_egg_spawns: true
+
   # Should we eject player vehicles when they quit?
   # This fixes a rare issue that occurs with certain Protocol plugins and can lead to exploits
   eject_vehicle_on_quit: true
 
-  # Should we fix certain trident actions that can lead to duping?
-  # This fixes a known dupe method using tridents
-  trident_fix: true
+  # Should we close player inventories while using items?
+  # This fixes a known dupe method using tridents and many more
+  close_inventory_on_item_use: true
 
   # Should we close player inventories that are unmatched?
   close_inventory_on_unmatched_clicks: true
@@ -244,6 +247,9 @@ redstone:
   # Should we enable this?
   enabled: true
 
+  # Should we check for a certain lever crash method?
+  lever_fix: true
+
   # Should we check for a certain trapdoor redstone crash method?
   trapdoor_fix: true
 
@@ -274,6 +280,24 @@ entity_limit:
   # The maximum amount of non living entities allowed in a chunk
   maximum_amount: 100
 
+# Should we check and manage operators on the server?
+op_protection:
+
+  # Should we enable this?
+  # NOTE: This is not supported on Folia
+  enabled: false
+
+  # Should we use an asynchronous task to check the operators?
+  task: true
+
+  # How often should the task run? (In minutes)
+  task_interval: 60
+
+  # The players listed below will be the only ones allowed to be operators on the server
+  allowed_operators:
+    - Player1
+    - Player2
+
 # Should certain packets be blacklisted?
 disabled_packets:
 
@@ -283,7 +307,7 @@ disabled_packets:
   # Packets listed below will be cancelled
   # Make sure the packets listed are in capitals
   packets:
-  - CRAFT_RECIPE_REQUEST
+    - CRAFT_RECIPE_REQUEST
 
 # Should certain commands be disabled?
 # This can help prevent exploits due to certain plugin exploits
@@ -301,34 +325,34 @@ disabled_commands:
 
   # Commands listed below will be blocked
   commands:
-  - /$
-  - /skill
-  - /mv ^
-  - /mv (f?
-  - /mvh .*
-  - /mv help <
-  - /mvhelp <
-  - /multiverse-core:mv ^
-  - /to
-  - //to
-  - /fastasyncworldedit:to
-  - //calc
-  - //calculate
-  - //eval
-  - //evaluate
-  - //solve
-  - //asc
-  - //ascend
-  - //desc
-  - //descend
-  - /execute
-  - /promote * a
-  - /pay * a a
-  - /hd readtext
-  - /holo readtext
-  - /hologram readtext
-  - /holograms readtext
-  - /holographicdisplays readtext
+    - /$
+    - /skill
+    - /mv ^
+    - /mv (f?
+    - /mvh .*
+    - /mv help <
+    - /mvhelp <
+    - /multiverse-core:mv ^
+    - /to
+    - //to
+    - /fastasyncworldedit:to
+    - //calc
+    - //calculate
+    - //eval
+    - //evaluate
+    - //solve
+    - //asc
+    - //ascend
+    - //desc
+    - //descend
+    - /execute
+    - /promote * a
+    - /pay * a a
+    - /hd readtext
+    - /holo readtext
+    - /hologram readtext
+    - /holograms readtext
+    - /holographicdisplays readtext
 
 # Punish Settings
 punish:
@@ -347,7 +371,7 @@ punish:
   # The commands that will be executed once a player reaches the maximum violation amount
   # (%nl% for new line)
   punish_commands:
-  - ban %player% Exploit Attempt
+    - ban %player% Exploit Attempt
 
 # General Settings
 settings:
@@ -404,7 +428,7 @@ checks:
     max_durability: 32000
 
     # The maximum custom model data (-1 to disable)
-    max_custom_model_data: 100000
+    max_custom_model_data: 300000
 
     # The maximum color size (-1 to disable)
     max_color_size: 255
@@ -416,7 +440,7 @@ checks:
     max_book_author_length: 15
 
     # The maximum book pages (-1 to disable)
-    max_book_pages: 50
+    max_book_pages: 100
 
     # The maximum book page bytes (-1 to disable)
     max_book_page_bytes: 300
@@ -451,6 +475,12 @@ checks:
     # NOTE: This is disabled by default since most servers
     # Exceed the maximum enchantment level
     max_enchantment_level: -1
+
+    # The maximum attributes size (-1 to disable)
+    max_attributes_size: 50
+
+    # The maximum attribute amount (-1 to disable)
+    max_attribute_amount: 100.0
 
   # Invalid Custom Payload Check
   # This checks for invalid custom payload packets
