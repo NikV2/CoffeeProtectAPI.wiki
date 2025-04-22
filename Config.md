@@ -112,7 +112,7 @@ packet_decoder:
   # CoffeeProtect uses the max bytebuf size above as a default value
   # Multiplied by this amount to use for a maximum ByteBuf rate
   # Feel free to set this higher if you want it to be less strict
-  max_bytebuf_rate_multiplier: 10
+  max_bytebuf_rate_multiplier: 7
 
 # Packet Limiter
 # This checks if the player sends too many packets within a time period
@@ -170,9 +170,6 @@ action_validator:
   # Should we enable this?
   enabled: true
 
-  # Should we disable map tracking?
-  disable_map_tracking: true
-
   # Should we eject players with invalid vehicle status?
   invalid_vehicle: true
 
@@ -196,12 +193,22 @@ action_validator:
   # This fixes a block placing exploit found in the newer versions of Minecraft that allows players to build in the air
   disable_air_placements: true
 
+  # Should we disable piglin trading?
+  disable_piglin_trading: true
+
+  # Should we disable chested entities from entering portals?
+  disable_chested_entities_on_portals: true
+
   # Should we cancel certain spawn eggs that can cause damage to the server?
   invalid_egg_spawns: true
 
   # Should we eject player vehicles when they quit?
   # This fixes a rare issue that occurs with certain Protocol plugins and can lead to exploits
   eject_vehicle_on_quit: true
+
+  # Should we eject allays on vehicles?
+  # This fixes a duplication glitch on certain versions
+  eject_allays_on_vehicles: true
 
   # Should we close player inventories while using items?
   # This fixes a known dupe method using tridents and many more
@@ -238,6 +245,9 @@ teleport_validator:
   # The delay between portal teleportations (In milliseconds)
   portal_delay: 1000
 
+  # The delay between world change teleportations (In milliseconds)
+  world_change_delay: 1000
+
   # The delay between validating and processing portal teleportations (In ticks)
   validation_delay: 15
 
@@ -254,8 +264,6 @@ redstone:
   trapdoor_fix: true
 
   # Should we check for certain piston exploits that allow duplication glitches to occur?
-  # NOTE: This is not needed if your server is up to date, especially if you're using Paper they will most likely be fixed
-  # However this will act as an additional layer of protection
   piston_fix: true
 
   # Should we check for a certain dispenser crash method?
@@ -336,6 +344,7 @@ disabled_commands:
     - /to
     - //to
     - /fastasyncworldedit:to
+    - /worldedit:worldedit tz n
     - //calc
     - //calculate
     - //eval
@@ -345,6 +354,9 @@ disabled_commands:
     - //ascend
     - //desc
     - //descend
+    - /target
+    - /targetoffset
+    - //tar
     - /execute
     - /promote * a
     - /pay * a a
@@ -390,6 +402,9 @@ settings:
   # Should invalid vehicle movements be cancelled?
   disable_invalid_vehicle_movements: true
 
+  # Should invalid map data be cancelled?
+  disable_invalid_map_data: true
+
   # Should we cancel packets sent by offline players?
   disable_offline_packets: true
 
@@ -428,7 +443,7 @@ checks:
     max_durability: 32000
 
     # The maximum custom model data (-1 to disable)
-    max_custom_model_data: 300000
+    max_custom_model_data: 100000000
 
     # The maximum color size (-1 to disable)
     max_color_size: 255
@@ -505,6 +520,11 @@ checks:
 
     # Should we enable this check?
     enabled: true
+
+    # Should we modify and remove all ASCII values from chat messages?
+    # NOTE: This will remove things such as Emojis
+    # Enabling this may add an additional layer of protection
+    fix_messages: false
 
     # The maximum chat input length allowed
     max_input_length: 256
